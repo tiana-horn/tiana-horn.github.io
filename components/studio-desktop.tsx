@@ -67,7 +67,6 @@ const PROJECTS = [
     img: "/work/favored-events.jpg",
   },
   { title: "Favored Paper", tag: "Christian stationery" },
-  { title: "Favored Consulting", tag: "Coming soon" },
 ]
 
 const FACTS = [

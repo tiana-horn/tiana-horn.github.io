@@ -20,6 +20,13 @@ type Level = {
 
 const LEVELS: Level[] = [
   {
+    company: "Duke University",
+    role: "Major: Public Policy",
+    period: "September 2017",
+    kind: "training",
+    highlights: [],
+  },
+  {
     company: "Flower Child Remedies",
     role: "CEO/CTO and Cofounder",
     period: "Aug 2015 - Present",
@@ -29,13 +36,6 @@ const LEVELS: Level[] = [
       "Architect e-commerce web app using Python, Django, AWS, Stripe, and PostgreSQL.",
       "Build algorithms to create customized hair products and reflect pay gap pricing.",
     ],
-  },
-  {
-    company: "Duke University",
-    role: "Major: Public Policy",
-    period: "September 2017",
-    kind: "training",
-    highlights: [],
   },
   {
     company: "Momentum Learning",
