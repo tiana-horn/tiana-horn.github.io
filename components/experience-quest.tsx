@@ -51,8 +51,8 @@ const LEVELS: Level[] = [
     location: "Durham, NC",
     kind: "job",
     highlights: [
-      "Write, review, and test backend and frontend code. Deploy code to production for customers including the Obama Administration.",
-      "Use Java, MySQL, JavaScript, and APIs for Facebook, Instagram to archive social media records.",
+      "Wrote, reviewed, and tested backend and frontend code. Deployed code to production for customers including the Obama Administration.",
+      "Used Java, MySQL, JavaScript, and APIs for Facebook, Instagram to archive social media records.",
     ],
   },
   {
@@ -62,7 +62,7 @@ const LEVELS: Level[] = [
     location: "Remote",
     kind: "job",
     highlights: [
-      "Architect and develop backend database and REST API for a platform to manage social justice campaigns.",
+      "Architected and developed backend database and REST API for a platform to manage social justice campaigns.",
       "Discovered the cause and code fix for accessibility issues affecting millions of donor emails.",
       "Saved the company over $15,000 in annual website hosting costs within first month.",
       "Built form fields that protect against nested SQL injections and dynamically update source codes.",
