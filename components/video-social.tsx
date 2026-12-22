@@ -11,17 +11,17 @@ import {
 import Image from "next/image"
 import Link from "next/link"
 
-/* ---- Organic theme, hard-coded (no switcher on this page) ---- */
+/* ---- Lilac theme, hard-coded (matches the homepage tokens) ---- */
 const C = {
-  bg: "#f5ead8",
-  sf: "#ebddc5",
-  card: "#f9f4ed",
-  ink: "#201e1d",
-  mut: "#645c50",
-  ac: "#c67139",
-  ac2: "#7a8a5e",
-  acsoft: "#ffe1d0",
-  ac2soft: "#e1eecc",
+  bg: "#f4eff7",
+  sf: "#e6dcf0",
+  card: "#fcfaff",
+  ink: "#241a31",
+  mut: "#5e5170",
+  ac: "#c8aee9",
+  ac2: "#5e3aa0",
+  acsoft: "#e7dbf8",
+  ac2soft: "#ffe0d2",
 }
 
 const bebas: CSSProperties = { fontFamily: "var(--font-bebas)", fontWeight: 400 }
@@ -33,8 +33,8 @@ const SEGS = [
     from: 0,
     to: 0.1,
     time: "0:00 – 0:03",
-    bg: "#c67139",
-    fg: "#201e1d",
+    bg: "#c8aee9",
+    fg: "#241a31",
     caption: "Your website is losing you clients. Here is why.",
     why: "The first three seconds decide everything. I open on tension, like a question, a bold claim or movement, so thumbs stop.",
   },
@@ -43,8 +43,8 @@ const SEGS = [
     from: 0.1,
     to: 0.6,
     time: "0:03 – 0:18",
-    bg: "#f5ead8",
-    fg: "#201e1d",
+    bg: "#f4eff7",
+    fg: "#241a31",
     caption: "Last month a bakery owner came to me with…",
     why: "Real people and real moments. Jump cuts keep the pace up, and captions carry the message for people watching on mute.",
   },
@@ -53,8 +53,8 @@ const SEGS = [
     from: 0.6,
     to: 0.87,
     time: "0:18 – 0:26",
-    bg: "#7a8a5e",
-    fg: "#201e1d",
+    bg: "#5e3aa0",
+    fg: "#fcfaff",
     caption: "Bookings doubled in the first two weeks.",
     why: "Deliver on the hook. The before and after lands here, and it is what gets shared and saved.",
   },
@@ -63,8 +63,8 @@ const SEGS = [
     from: 0.87,
     to: 1,
     time: "0:26 – 0:30",
-    bg: "#ffe1d0",
-    fg: "#201e1d",
+    bg: "#e7dbf8",
+    fg: "#241a31",
     caption: "Link in bio for a free site audit.",
     why: "One clear, warm ask that points back to your website, so views become leads.",
   },
@@ -82,9 +82,9 @@ const REELS = [
 ]
 
 const TINTS = [
-  ["#ffc6a5", "#ffe1d0"],
-  ["#ccdbb2", "#e1eecc"],
-  ["#dcd3c4", "#eee7db"],
+  ["#d9c6f2", "#e7dbf8"],
+  ["#ffc9b3", "#ffe0d2"],
+  ["#e6dcf0", "#f4eff7"],
 ]
 const CATS = ["All", "Brand stories", "Behind the scenes", "Tips"]
 
@@ -158,7 +158,7 @@ export function VideoSocial() {
       style={{
         background: C.bg,
         color: C.ink,
-        fontFamily: "var(--font-cardo), Georgia, serif",
+        fontFamily: "var(--font-body), system-ui, sans-serif",
         fontSize: 16,
         lineHeight: 1.55,
         overflowX: "clip",
@@ -178,10 +178,10 @@ export function VideoSocial() {
           justifyContent: "space-between",
           gap: 16,
           padding: "10px 12px 10px 24px",
-          background: "rgba(249,244,237,.85)",
+          background: "rgba(252,250,255,.88)",
           backdropFilter: "blur(14px)",
           borderRadius: 999,
-          boxShadow: "0 3px 10px rgba(46,43,37,.12)",
+          boxShadow: "0 3px 10px rgba(36,26,49,.12)",
           flexWrap: "wrap",
         }}
       >
@@ -190,6 +190,7 @@ export function VideoSocial() {
         </Link>
         <div style={{ display: "flex", gap: 26, fontWeight: 700, fontSize: 15, flexWrap: "wrap" }}>
           <Link href="/">← Websites</Link>
+          <Link href="/play">Play</Link>
           <a href="#edit">How I edit</a>
           <a href="#reels">Reels</a>
           <a href="#offers">Offers</a>
@@ -256,7 +257,7 @@ export function VideoSocial() {
               textWrap: "balance",
             }}
           >
-            Stories that <span style={{ color: C.ac }}>stop</span> the scroll.
+            Stories that <span style={{ color: "#7b52c1" }}>stop</span> the scroll.
           </h1>
           <p style={{ margin: 0, fontSize: 20, color: C.mut, maxWidth: 540, textWrap: "pretty" }}>
             Video editing and social content for brands that want to feel human
@@ -296,8 +297,8 @@ export function VideoSocial() {
               aspectRatio: "9 / 16",
               margin: "-222px 0 0 -125px",
               borderRadius: 32,
-              background: "repeating-linear-gradient(135deg,#ccdbb2 0 12px,#e1eecc 12px 24px)",
-              boxShadow: "0 12px 32px rgba(46,43,37,.2)",
+              background: "repeating-linear-gradient(135deg,#ffc9b3 0 12px,#ffe0d2 12px 24px)",
+              boxShadow: "0 12px 32px rgba(36,26,49,.2)",
               transform:
                 "translate(calc(-150px + var(--mx) * -40px),calc(30px + var(--my) * -20px)) rotate(calc(-12deg + var(--mx) * -4deg))",
               transition: "transform .6s cubic-bezier(.2,.8,.2,1)",
@@ -305,7 +306,7 @@ export function VideoSocial() {
               placeItems: "center",
               ...mono,
               fontSize: 12,
-              color: "#56633f",
+              color: "#5e3aa0",
             }}
           >
             reel · behind the scenes
@@ -319,8 +320,8 @@ export function VideoSocial() {
               aspectRatio: "9 / 16",
               margin: "-222px 0 0 -125px",
               borderRadius: 32,
-              background: "repeating-linear-gradient(135deg,#ffc6a5 0 12px,#ffe1d0 12px 24px)",
-              boxShadow: "0 12px 32px rgba(46,43,37,.2)",
+              background: "repeating-linear-gradient(135deg,#d9c6f2 0 12px,#e7dbf8 12px 24px)",
+              boxShadow: "0 12px 32px rgba(36,26,49,.2)",
               transform:
                 "translate(calc(150px + var(--mx) * 40px),calc(30px + var(--my) * 20px)) rotate(calc(12deg + var(--mx) * 4deg))",
               transition: "transform .6s cubic-bezier(.2,.8,.2,1)",
@@ -328,7 +329,7 @@ export function VideoSocial() {
               placeItems: "center",
               ...mono,
               fontSize: 12,
-              color: "#8c491a",
+              color: "#5e3aa0",
             }}
           >
             reel · product demo
@@ -344,7 +345,7 @@ export function VideoSocial() {
               borderRadius: 34,
               background: C.ink,
               padding: 10,
-              boxShadow: "0 20px 44px rgba(46,43,37,.3)",
+              boxShadow: "0 20px 44px rgba(36,26,49,.3)",
               transform: "translate(calc(var(--mx) * 12px),calc(var(--my) * 12px))",
               transition: "transform .4s cubic-bezier(.2,.8,.2,1)",
             }}
@@ -404,7 +405,7 @@ export function VideoSocial() {
                     style={{
                       height: "100%",
                       width: `${heroProg.toFixed(1)}%`,
-                      background: "#f6a06b",
+                      background: "#c8aee9",
                       transition: "width .1s linear",
                     }}
                   />
@@ -441,7 +442,7 @@ export function VideoSocial() {
           }}
         >
           <div style={{ display: "flex", flexDirection: "column", gap: 14, maxWidth: 640 }}>
-            <div style={{ fontWeight: 700, color: "#aebf92", fontSize: 15 }}>How I edit</div>
+            <div style={{ fontWeight: 700, color: "#c8aee9", fontSize: 15 }}>How I edit</div>
             <h2
               style={{
                 ...bebas,
@@ -527,7 +528,7 @@ export function VideoSocial() {
                   left: `${head}%`,
                   width: 4,
                   marginLeft: -2,
-                  background: "#f9f4ed",
+                  background: "#fcfaff",
                   borderRadius: 999,
                   pointerEvents: "none",
                 }}
@@ -541,7 +542,7 @@ export function VideoSocial() {
                     height: 22,
                     marginLeft: -11,
                     borderRadius: "50%",
-                    background: "#f9f4ed",
+                    background: "#fcfaff",
                     boxShadow: "0 3px 10px rgba(0,0,0,.4)",
                   }}
                 />
@@ -608,8 +609,7 @@ export function VideoSocial() {
                 }}
                 style={{
                   border: 0,
-                  cursor: "pointer",
-                  font: "700 14px var(--font-cardo), Georgia, serif",
+                  font: "700 14px var(--font-body), system-ui, sans-serif",
                   padding: "9px 16px",
                   borderRadius: 999,
                   background: c === cat ? C.card : "transparent",
@@ -644,10 +644,9 @@ export function VideoSocial() {
                   background: `repeating-linear-gradient(135deg,${t[0]} 0 12px,${t[1]} 12px 24px)`,
                   transform: on ? "translateY(-10px) scale(1.03)" : "none",
                   boxShadow: on
-                    ? "0 20px 40px rgba(46,43,37,.25)"
-                    : "0 3px 10px rgba(46,43,37,.1)",
+                    ? "0 20px 40px rgba(36,26,49,.25)"
+                    : "0 3px 10px rgba(36,26,49,.1)",
                   transition: "transform .35s cubic-bezier(.2,1.2,.4,1), box-shadow .35s",
-                  cursor: "pointer",
                 }}
               >
                 <div
@@ -773,7 +772,7 @@ export function VideoSocial() {
             style={{
               ...offerCard(C.ac),
               color: C.ink,
-              boxShadow: "0 12px 32px rgba(46,43,37,.2)",
+              boxShadow: "0 12px 32px rgba(36,26,49,.2)",
             }}
           >
             <div
@@ -823,7 +822,7 @@ export function VideoSocial() {
           margin: "0 16px 16px",
           padding: "100px 6vw",
           borderRadius: 40,
-          background: C.ac2,
+          background: "#c8aee9",
           color: C.ink,
           display: "grid",
           gridTemplateColumns: "minmax(0,1fr) minmax(0,1fr)",
@@ -850,7 +849,7 @@ export function VideoSocial() {
             and bring your favorite clip.
           </p>
           <Link
-            href="/"
+            href="/#contact"
             style={{
               background: C.ink,
               color: C.bg,
@@ -861,7 +860,7 @@ export function VideoSocial() {
           >
             Book a content call →
           </Link>
-          <div style={{ fontWeight: 700 }}>tiana@favored.digital</div>
+          <div style={{ fontWeight: 700 }}>tiana.horn@gmail.com</div>
         </div>
       </section>
     </div>

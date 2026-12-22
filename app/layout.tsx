@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bebas_Neue, Cardo, JetBrains_Mono } from 'next/font/google'
+import { Bebas_Neue, Familjen_Grotesk, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 
 const bebas = Bebas_Neue({
@@ -8,11 +8,10 @@ const bebas = Bebas_Neue({
   variable: '--font-bebas',
 })
 
-const cardo = Cardo({
+const familjen = Familjen_Grotesk({
   subsets: ['latin'],
-  weight: ['400', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-cardo',
+  weight: ['400', '600', '700'],
+  variable: '--font-body',
 })
 
 const jetbrainsMono = JetBrains_Mono({
@@ -27,18 +26,8 @@ export const metadata: Metadata = {
     'Tiana Horn builds custom websites with AI and careful craft. A software engineer with 7 years of experience, pairing AI with taste to ship warm, personal sites in weeks.',
   icons: {
     icon: [
-      {
-        url: '/favicon.ico',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/favicon.ico',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/favicon.svg',
-        type: 'image/svg+xml',
-      },
+      { url: '/favicon-96x96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/favicon.ico', sizes: '48x48' },
     ],
     apple: '/apple-touch-icon.png',
   },
@@ -51,13 +40,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
-      <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-      <link rel="shortcut icon" href="/favicon.ico" />
-      <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
       <link rel="manifest" href="/site.webmanifest" />
       <body
-        className={`${bebas.variable} ${cardo.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${bebas.variable} ${familjen.variable} ${jetbrainsMono.variable} antialiased`}
       >
         {children}
       </body>
