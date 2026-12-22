@@ -12,6 +12,7 @@ import { useCallback, useEffect, useRef, type MouseEvent, type PointerEvent } fr
 
 const NAV: { label: string; href: string; win?: string }[] = [
   { label: "About", href: "#desktop" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ]
 
