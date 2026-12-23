@@ -632,3 +632,70 @@ textarea,
 @media (prefers-reduced-motion: reduce) {
   .hg-start:hover { transform: none; }
 }
+
+/* ---- 404 (riso) ----
+ * Same paper and plates as the hero: a giant 404 in violet over lilac,
+ * slightly out of register, with a tangerine circle as the spark.
+ */
+.nf { display: flex; flex-direction: column; }
+.nf-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 4vw;
+  padding: 2vh max(5vw, 16px) 8vh;
+}
+.nf-art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  max-width: min(620px, 72vh);
+  width: 100%;
+  justify-self: center;
+}
+.nf-circle {
+  position: absolute;
+  inset: 12% 10% 8% 14%;
+  border-radius: 50%;
+  background: #e8572a;
+}
+.nf-ring {
+  position: absolute;
+  inset: 4% 18% 16% 6%;
+  border-radius: 50%;
+  border: 3px solid #7b52c1;
+}
+.nf-num {
+  grid-area: 1 / 1;
+  position: relative;
+  font-family: var(--font-bebas), Impact, sans-serif;
+  font-size: clamp(150px, 24vw, 380px);
+  line-height: 0.8;
+  letter-spacing: -0.01em;
+}
+.nf-num-back { color: #c8aee9; animation: nf-back 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; transform: translate(0.035em, 0.03em); }
+.nf-num-front { color: #241a31; animation: nf-front 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes nf-back {
+  from { transform: translate(-0.12em, 0.08em); }
+}
+@keyframes nf-front {
+  from { transform: translate(0.1em, -0.06em); }
+}
+.nf-copy { display: flex; flex-direction: column; gap: 18px; }
+.nf-h1 {
+  margin: 0;
+  font-family: var(--font-bebas), Impact, sans-serif;
+  font-weight: 400;
+  font-size: clamp(56px, 7vw, 120px);
+  line-height: 0.88;
+  color: #7b52c1;
+  text-shadow: 0.03em 0.03em 0 #c8aee9;
+}
+@media (max-width: 899px) {
+  .nf-body { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+  .nf-art { max-width: 420px; }
+}
