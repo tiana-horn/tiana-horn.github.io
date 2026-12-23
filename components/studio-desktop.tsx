@@ -130,7 +130,7 @@ type WinState = { x: number; y: number; z: number; open: boolean }
 const WINDOW_ORDER: WindowId[] = ["projects", "facts", "scripture", "words", "press"]
 
 const WIDTH: Record<WindowId, number> = {
-  projects: 480,
+  projects: 600,
   facts: 340,
   scripture: 340,
   words: 290,
@@ -145,13 +145,19 @@ const WIDTH: Record<WindowId, number> = {
 function makeLayout(vw: number, vh: number): Record<WindowId, WinState> {
   const fs = Math.min(210, Math.max(90, vw * 0.13))
   const markX = vw - vw * 0.04 - 2.15 * fs
-  const col2 = Math.max(630, Math.min(660, markX - 356))
-  // Kind words sits right of Scripture; on narrower screens it slides left and overlaps.
-  const wordsX = Math.min(Math.max(col2 + WIDTH.scripture + 12, vw - WIDTH.words - 28), vw - WIDTH.words - 8)
+  // Second column starts just right of Projects (x 130).
+  const col2 = Math.max(130 + WIDTH.projects + 20, Math.min(780, markX - 356))
+  // Kind words sits right of Scripture when there's room; otherwise it tucks into
+  // the empty bottom-right corner of Projects so the verse stays readable.
+  const besideX = Math.max(col2 + WIDTH.scripture + 12, vw - WIDTH.words - 28)
+  const wordsBeside = besideX + WIDTH.words <= vw - 8
+  const words = wordsBeside
+    ? { x: besideX, y: 76 }
+    : { x: 130 + WIDTH.projects - WIDTH.words - 28, y: 400 }
   const l: Record<WindowId, WinState> = {
     projects: { x: 130, y: 64, z: 10, open: true },
     scripture: { x: col2, y: 64, z: 11, open: true },
-    words: { x: wordsX, y: 76, z: 12, open: true },
+    words: { ...words, z: 12, open: true },
     facts: { x: col2, y: 360, z: 13, open: false },
     press: { x: col2 - 60, y: 120, z: 14, open: false },
   }
