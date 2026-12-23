@@ -1,0 +1,11 @@
+{
+  // Static Next.js export (`output: 'export'` in next.config.mjs), served as Worker static assets.
+  // Having this file stops `wrangler deploy` from auto-configuring the site for OpenNext.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tiana-horn-github-io",
+  "compatibility_date": "2026-12-23",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
