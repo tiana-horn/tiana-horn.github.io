@@ -4,6 +4,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tiana-horn-github-io",
   "compatibility_date": "2026-12-23",
+  // Tiny script in front of the assets: redirects www to the bare domain.
+  "main": "worker/index.js",
   // Keep the workers.dev URL and per-version preview URLs alongside the custom domains.
   "workers_dev": true,
   "preview_urls": true,
@@ -13,6 +15,9 @@
   ],
   "assets": {
     "directory": "./out",
+    "binding": "ASSETS",
+    // Run the script first so it sees www requests before the assets do.
+    "run_worker_first": true,
     "not_found_handling": "404-page"
   }
 }
