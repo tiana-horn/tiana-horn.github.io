@@ -131,7 +131,7 @@ export function RisoHero() {
           </h1>
           <p className="ri-kicker">Software Engineer, AI Architect, Serial Entrepreneur</p>
           <p className="ri-bio">
-            I&apos;m a Duke alum &amp; bunny mom who loves creating things! From websites, to content,
+            I&apos;m a Duke alum who loves creating things! From websites, to content,
             businesses, agentic pipelines, and more. I would love to hear more about what you&apos;re
             working on and how I can help.
           </p>

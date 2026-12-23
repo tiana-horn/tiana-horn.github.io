@@ -139,22 +139,20 @@ const WIDTH: Record<WindowId, number> = {
 
 /*
  * Default layout, worked out from the viewport so the big "Tiana Horn"
- * wordmark (bottom-right) is never covered when the page loads.
+ * wordmark (bottom-right) stays clear where there's room.
+ * Projects, Scripture and Kind words open on load; the rest start closed.
  */
 function makeLayout(vw: number, vh: number): Record<WindowId, WinState> {
   const fs = Math.min(210, Math.max(90, vw * 0.13))
   const markX = vw - vw * 0.04 - 2.15 * fs
-  const markY = vh - 92 - 1.75 * fs
   const col2 = Math.max(630, Math.min(660, markX - 356))
-  const scriptureY = 360
-  const scriptureFits = col2 + WIDTH.scripture < markX - 8 || scriptureY + 270 < markY
-  const wordsX = Math.max(col2 + WIDTH.facts + 12, vw - WIDTH.words - 28)
-  const wordsFits = wordsX + WIDTH.words <= vw - 8 && (76 + 310 < markY || wordsX > markX + 2.15 * fs)
+  // Kind words sits right of Scripture; on narrower screens it slides left and overlaps.
+  const wordsX = Math.min(Math.max(col2 + WIDTH.scripture + 12, vw - WIDTH.words - 28), vw - WIDTH.words - 8)
   const l: Record<WindowId, WinState> = {
     projects: { x: 130, y: 64, z: 10, open: true },
-    facts: { x: col2, y: 64, z: 11, open: true },
-    scripture: { x: col2, y: scriptureY, z: 12, open: scriptureFits },
-    words: { x: wordsX, y: 76, z: 13, open: wordsFits },
+    scripture: { x: col2, y: 64, z: 11, open: true },
+    words: { x: wordsX, y: 76, z: 12, open: true },
+    facts: { x: col2, y: 360, z: 13, open: false },
     press: { x: col2 - 60, y: 120, z: 14, open: false },
   }
   return l
