@@ -4,6 +4,9 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tiana-horn-github-io",
   "compatibility_date": "2026-12-23",
+  // Keep the workers.dev URL and per-version preview URLs alongside the custom domains.
+  "workers_dev": true,
+  "preview_urls": true,
   "routes": [
     { "pattern": "tianahorn.com", "custom_domain": true },
     { "pattern": "www.tianahorn.com", "custom_domain": true }
